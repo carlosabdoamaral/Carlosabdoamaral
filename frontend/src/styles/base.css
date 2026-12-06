@@ -1,0 +1,196 @@
+/* Tokens: tema escuro padrão, claro pela preferência do sistema. Um acento só (laranja). */
+:root {
+  --fundo: #121214;
+  --superficie: #1a1a1d;
+  --superficie-2: #232327;
+  --linha: #2e2e33;
+  --texto: #ededef;
+  --texto-suave: #a6a6ad;
+  --acento: #ff7a3d;
+  --acento-texto: #ff8f5c;
+  --acento-contraste: #1a0c05;
+  --sombra: 0 24px 60px -24px rgb(0 0 0 / 0.6);
+  --fonte: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+  --raio: 16px;
+  --raio-pilula: 999px;
+  --largura: 1200px;
+  --margem: clamp(16px, 4vw, 40px);
+  --secao: clamp(72px, 10vw, 128px);
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --fundo: #f6f6f4;
+    --superficie: #ffffff;
+    --superficie-2: #ececea;
+    --linha: #dcdcd8;
+    --texto: #18181b;
+    --texto-suave: #55555c;
+    --acento: #c2410c;
+    --acento-texto: #b8440b;
+    --acento-contraste: #ffffff;
+    --sombra: 0 24px 60px -28px rgb(40 30 20 / 0.25);
+    color-scheme: light;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 80px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(32px, 4.4vw, 52px);
+}
+h3 {
+  font-size: 21px;
+  letter-spacing: -0.015em;
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+::selection {
+  background: var(--acento);
+  color: var(--acento-contraste);
+}
+
+.container {
+  width: min(var(--largura), 100% - 2 * var(--margem));
+  margin-inline: auto;
+}
+.secao {
+  padding-block: var(--secao);
+}
+.lead {
+  color: var(--texto-suave);
+  font-size: clamp(17px, 1.6vw, 19px);
+  max-width: 60ch;
+}
+.mono {
+  font-family: var(--fonte-mono);
+  font-feature-settings: 'tnum';
+}
+.rotulo {
+  font-family: var(--fonte-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acento-texto);
+}
+.pular {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--raio-pilula);
+  background: var(--acento);
+  color: var(--acento-contraste);
+  font-weight: 600;
+}
+.pular:focus {
+  left: 12px;
+}
+
+/* Botões: pílula. Primário com acento, secundário com contorno. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--raio-pilula);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--curva),
+    background-color 0.2s var(--curva),
+    border-color 0.2s var(--curva);
+}
+.botao:active {
+  transform: translateY(1px) scale(0.98);
+}
+.botao--primario {
+  background: var(--acento);
+  color: var(--acento-contraste);
+}
+.botao--primario:hover {
+  background: color-mix(in srgb, var(--acento) 88%, var(--texto));
+}
+.botao--secundario {
+  border-color: var(--linha);
+  color: var(--texto);
+}
+.botao--secundario:hover {
+  border-color: var(--texto-suave);
+}
+
+/* Revelação ao entrar na tela. Sem JS ou com movimento reduzido, tudo aparece. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .revelar {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s var(--curva),
+      transform 0.7s var(--curva);
+    transition-delay: calc(var(--ordem, 0) * 70ms);
+  }
+  .js .revelar.visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Números de destaque: fonte do texto com algarismos tabulares (a mono espaça demais a vírgula). */
+.numero-grande {
+  font-variant-numeric: tabular-nums;
+}

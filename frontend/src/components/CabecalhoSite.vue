@@ -1,0 +1,148 @@
+<template>
+  <header class="cabecalho" :class="{ 'cabecalho--aberto': aberto }">
+    <div class="container cabecalho__barra">
+      <RouterLink to="/" class="marca" @click="fechar">
+        <span class="marca__sigla mono" aria-hidden="true">CA</span>
+        <span>{{ nome }}</span>
+      </RouterLink>
+
+      <nav id="menu-principal" class="menu" aria-label="Principal">
+        <RouterLink v-for="item in itens" :key="item.url" :to="item.url" class="menu__link" @click="fechar">
+          {{ item.rotulo }}
+        </RouterLink>
+        <RouterLink to="/#contato" class="botao botao--primario menu__cta" @click="fechar">{{ rotuloContato }}</RouterLink>
+      </nav>
+
+      <button
+        class="alternar"
+        type="button"
+        :aria-expanded="aberto"
+        aria-controls="menu-principal"
+        :aria-label="aberto ? 'Fechar menu' : 'Abrir menu'"
+        @click="aberto = !aberto"
+      >
+        <PhX v-if="aberto" :size="24" />
+        <PhList v-else :size="24" />
+      </button>
+    </div>
+  </header>
+</template>
+
+<script lang="ts">
+import { Component, Vue, toNative } from 'vue-facing-decorator'
+import { PhList, PhX } from '@phosphor-icons/vue'
+import { navegacao, ROTULO_CONTATO } from '@/data/navegacao'
+import { perfil } from '@/data/perfil'
+
+@Component({ components: { PhList, PhX } })
+class CabecalhoSite extends Vue {
+  aberto = false
+  readonly itens = navegacao
+  readonly nome = perfil.nomeCurto
+  readonly rotuloContato = ROTULO_CONTATO
+
+  fechar(): void {
+    this.aberto = false
+  }
+}
+export default toNative(CabecalhoSite)
+</script>
+
+<style scoped>
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--fundo) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid color-mix(in srgb, var(--linha) 70%, transparent);
+}
+.cabecalho__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.marca__sigla {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--acento);
+  color: var(--acento-contraste);
+  font-size: 13px;
+  font-weight: 700;
+}
+.menu {
+  display: none;
+}
+.alternar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+}
+.cabecalho--aberto .menu {
+  position: absolute;
+  inset: 68px 0 auto;
+  display: grid;
+  gap: 4px;
+  padding: 16px var(--margem) 24px;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--linha);
+}
+.menu__link {
+  padding: 12px 4px;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-weight: 500;
+}
+.menu__link:hover,
+.menu__link.router-link-exact-active:not([href*="#"]) {
+  color: var(--texto);
+}
+.menu__cta {
+  justify-content: center;
+  margin-top: 8px;
+}
+@media (min-width: 900px) {
+  .alternar {
+    display: none;
+  }
+  .menu,
+  .cabecalho--aberto .menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .menu__link {
+    padding: 0;
+    font-size: 15px;
+  }
+  .menu__cta {
+    margin: 0 0 0 4px;
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+}
+</style>

@@ -1,6 +1,20 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { ViteSSG } from 'vite-ssg'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
+import App from './App.vue'
+import { rotas } from './router/rotas'
+import { revelar } from './services/revelar'
+import './styles/base.css'
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+export const createApp = ViteSSG(
+  App,
+  {
+    routes: rotas,
+    base: import.meta.env.BASE_URL,
+    scrollBehavior: (to, _from, salva) => salva ?? (to.hash ? { el: to.hash } : { top: 0 }),
+  },
+  ({ app, isClient }) => {
+    app.directive('revelar', revelar)
+    if (isClient) document.documentElement.classList.add('js')
+  },
+)
