@@ -18,7 +18,7 @@ export const ironman = {
     { modalidade: 'Corrida', tempo: '2:39:49' },
   ],
   preparacao: [
-    { valor: '85', unidade: '', rotulo: 'treinos registrados em 12 meses' },
+    { valor: '85', unidade: '', rotulo: 'atividades registradas em 12 meses' },
     { valor: '541', unidade: 'km', rotulo: 'somando corrida, bike e natação' },
     { valor: '54', unidade: 'h', rotulo: 'de treino, academia incluída' },
   ] satisfies Numero[],

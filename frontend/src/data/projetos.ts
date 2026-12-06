@@ -12,7 +12,7 @@ export const projetos: Projeto[] = [
     problema:
       'Pesquisa, texto, design, código, SEO, analytics, testes e publicação feitos à mão deixam uma landing page lenta e cara para pequenos negócios.',
     solucao:
-      'Um orquestrador delega para agentes de pesquisa, estratégia, copy, design, código, SEO, analytics e QA. O CI só publica se o Lighthouse mobile passar de 90 em performance e 100 em SEO.',
+      'Um orquestrador delega para agentes de pesquisa, estratégia, copy, design, código, SEO, analytics e QA. O CI reprova a entrega se o Lighthouse mobile ficar abaixo de 90 em performance ou de 100 em SEO.',
     stack: ['Claude Code', 'Vue 3', 'vite-ssg', 'GitHub Actions', 'Lighthouse CI', 'Playwright'],
     imagem: null,
     imagemAlt: '',
@@ -36,7 +36,7 @@ export const projetos: Projeto[] = [
   {
     id: 'racer-academia',
     titulo: 'Racer Academia',
-    cliente: 'Rede com 3 unidades',
+    cliente: 'Protótipo para rede com 3 unidades',
     resumo: 'Landing de academia com planos por unidade e um WhatsApp para cada endereço.',
     problema: 'Informações espalhadas entre diretórios e apps de benefício, sem uma página clara.',
     solucao:
@@ -63,11 +63,11 @@ export const projetos: Projeto[] = [
   {
     id: 'atendente-whatsapp',
     titulo: 'Atendente de WhatsApp com IA',
-    cliente: 'Em desenvolvimento',
-    resumo: 'Assistente que responde dúvidas e pré-agenda sessões direto na Google Agenda.',
+    cliente: 'Proposta em planejamento',
+    resumo: 'Assistente que vai responder dúvidas e pré-agendar sessões direto na Google Agenda.',
     problema: 'Cliente que espera resposta no WhatsApp desiste e marca com outra pessoa.',
     solucao:
-      'Se a profissional não responde em 30 minutos, o agente assume. Preços e horários vêm do sistema, nunca da IA, e conversas sensíveis vão direto para ela.',
+      'Se a profissional não responder em 30 minutos, o agente assume. Preços e horários virão do sistema, nunca da IA, e conversas sensíveis irão direto para ela.',
     stack: ['Claude', 'Evolution API', 'Google Calendar', 'Docker'],
     imagem: null,
     imagemAlt: '',

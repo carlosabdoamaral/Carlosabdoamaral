@@ -24,13 +24,14 @@ export default defineConfig({
         display: 'standalone',
         icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,webp,woff2}'] },
+      // Sem fallback de navegação: cada rota tem HTML próprio pré-renderizado (flat) e o 404 é do Firebase.
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,webp,woff2}'], navigateFallback: null },
     }),
   ],
   ssgOptions: {
     script: 'async',
     formatting: 'minify',
-    dirStyle: 'nested',
+    dirStyle: 'flat',
     // Pré-renderiza todas as rotas fixas e a 404 (servida pelo Firebase para endereços inexistentes).
     includedRoutes: (caminhos) => [...caminhos.filter((c) => !c.includes(':')), '/404'],
   },

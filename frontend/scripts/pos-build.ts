@@ -1,11 +1,9 @@
-// Pós-build: 404.html na raiz (Firebase), sitemap.xml e llms.txt a partir de data/.
-import { copyFileSync, writeFileSync } from 'node:fs'
+// Pós-build: sitemap.xml e llms.txt a partir de data/.
+import { writeFileSync } from 'node:fs'
 import { paginas, URL_SITE } from '../src/data/paginas.ts'
 import { perfil, sobre } from '../src/data/perfil.ts'
 import { servicos } from '../src/data/servicos.ts'
 import { projetos } from '../src/data/projetos.ts'
-
-copyFileSync('dist/404/index.html', 'dist/404.html')
 
 const indexaveis = [paginas.inicio, paginas.ironman, paginas.livros]
 const hoje = new Date().toISOString().slice(0, 10)
@@ -38,4 +36,4 @@ writeFileSync(
     '',
   ].join('\n'),
 )
-console.log('pós-build: 404.html, sitemap.xml, llms.txt')
+console.log('pós-build: sitemap.xml, llms.txt')
