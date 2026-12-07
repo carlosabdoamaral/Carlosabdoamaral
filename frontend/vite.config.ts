@@ -12,7 +12,8 @@ export default defineConfig({
   plugins: [
     vue(),
     VitePWA({
-      registerType: 'prompt',
+      // autoUpdate: versão nova assume sozinha (skipWaiting + clientsClaim) e a página recarrega.
+      registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'robots.txt'],
       manifest: {
         name: 'Carlos Amaral · Desenvolvimento com IA',
@@ -25,7 +26,13 @@ export default defineConfig({
         icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
       },
       // Sem fallback de navegação: cada rota tem HTML próprio pré-renderizado (flat) e o 404 é do Firebase.
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,webp,woff2}'], navigateFallback: null },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,webp,woff2}'],
+        navigateFallback: null,
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+      },
     }),
   ],
   ssgOptions: {

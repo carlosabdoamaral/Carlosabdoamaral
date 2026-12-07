@@ -4,7 +4,7 @@ Site pessoal e comercial de Carlos Amaral: desenvolvedor fullstack focado em IA 
 O `README.md` da raiz é o perfil do GitHub (este repositório tem o nome do usuário). Não substituir por documentação do site.
 
 ## Stack (padrão da intranet CIS)
-- `frontend/`: Vue 3 + TypeScript + Vite, componentes em classes (vue-facing-decorator, `toNative`), vue-router, PWA (vite-plugin-pwa, atualização por prompt), Vitest.
+- `frontend/`: Vue 3 + TypeScript + Vite, componentes em classes (vue-facing-decorator, `toNative`), vue-router, PWA (vite-plugin-pwa, atualização automática), Vitest.
 - Única diferença da intranet: `vite-ssg` pré-renderiza cada rota em HTML (site público precisa de SEO). Por isso `window`, `document` e `localStorage` só em `mounted`.
 - Sem Pinia, sem Tailwind, sem backend. Fontes Geist e ícones Phosphor via npm.
 - Deploy: GitHub Actions. PR gera prévia no Firebase; merge na `main` publica.

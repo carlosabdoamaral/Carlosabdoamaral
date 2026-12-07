@@ -15,6 +15,9 @@ export const createApp = ViteSSG(
   },
   ({ app, isClient }) => {
     app.directive('revelar', revelar)
-    if (isClient) document.documentElement.classList.add('js')
+    if (!isClient) return
+    document.documentElement.classList.add('js')
+    // PWA em autoUpdate: a versão nova assume sozinha e a página recarrega.
+    if (import.meta.env.PROD) void import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true }))
   },
 )

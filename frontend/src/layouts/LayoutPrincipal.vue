@@ -5,16 +5,14 @@
     <slot />
   </main>
   <RodapeSite />
-  <AvisoAtualizacao />
 </template>
 
 <script lang="ts">
 import { Component, Vue, toNative } from 'vue-facing-decorator'
 import CabecalhoSite from '@/components/CabecalhoSite.vue'
 import RodapeSite from '@/components/RodapeSite.vue'
-import AvisoAtualizacao from '@/components/AvisoAtualizacao.vue'
 
-@Component({ components: { CabecalhoSite, RodapeSite, AvisoAtualizacao } })
+@Component({ components: { CabecalhoSite, RodapeSite } })
 class LayoutPrincipal extends Vue {}
 export default toNative(LayoutPrincipal)
 </script>
