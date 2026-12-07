@@ -7,7 +7,11 @@ export const hero = {
   tituloDepois: 'que trabalham pelo seu negócio',
   lead: `Sou ${perfil.nomeCurto}, desenvolvedor fullstack com pós em IA. Uso um time de agentes para entregar mais rápido, com qualidade.`,
   botaoSecundario: 'Ver projetos',
-  selo: 'Treino analisado com IA',
-  cartaoRotulo: 'Resultado oficial',
-  cartaoLink: 'Ver o case',
+  foto: {
+    src: '/img/carlos-hero-1200.webp',
+    srcPequena: '/img/carlos-hero-640.webp',
+    alt: 'Carlos Amaral sorrindo, de blazer escuro e camisa branca, com o mar ao fundo no fim de tarde',
+  },
+  cartaoRotulo: 'Como posso ajudar',
+  cartaoLink: 'Ver serviços',
 }

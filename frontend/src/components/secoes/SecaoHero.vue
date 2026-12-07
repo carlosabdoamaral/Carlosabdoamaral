@@ -29,28 +29,17 @@
           />
         </figure>
 
-        <RouterLink to="/ironman-com-ia" class="hero__cartao">
-          <span class="hero__cartao-topo">
-            <span class="hero__cartao-rotulo">{{ textos.cartaoRotulo }}</span>
-            <span class="hero__cartao-prova">{{ prova }}</span>
-          </span>
-          <span class="hero__tempo numero-grande">{{ tempoTotal }}</span>
-          <span class="hero__parciais">
-            <span v-for="(p, i) in parciais" :key="p.modalidade" class="hero__parcial">
-              <component :is="icones[i]" :size="18" aria-hidden="true" />
-              <span class="visualmente-oculto">{{ p.modalidade }}</span>
-              <span class="numero-grande">{{ p.tempo }}</span>
+        <RouterLink to="/#servicos" class="hero__cartao">
+          <span class="hero__cartao-rotulo">{{ textos.cartaoRotulo }}</span>
+          <span class="hero__servicos">
+            <span v-for="s in servicos" :key="s.icone" class="hero__servico">
+              <span class="hero__icone"><component :is="icones[s.icone]" :size="18" aria-hidden="true" /></span>
+              {{ s.titulo }}
             </span>
           </span>
-          <span class="hero__cartao-rodape">
-            <span class="hero__selo">
-              <PhSparkle :size="16" weight="fill" aria-hidden="true" />
-              {{ textos.selo }}
-            </span>
-            <span class="hero__cartao-link">
-              {{ textos.cartaoLink }}
-              <PhArrowUpRight :size="16" aria-hidden="true" />
-            </span>
+          <span class="hero__cartao-link">
+            {{ textos.cartaoLink }}
+            <PhArrowUpRight :size="16" aria-hidden="true" />
           </span>
         </RouterLink>
       </div>
@@ -60,26 +49,23 @@
 
 <script lang="ts">
 import { Component, Vue, toNative } from 'vue-facing-decorator'
-import {
-  PhArrowRight,
-  PhArrowUpRight,
-  PhBicycle,
-  PhPersonSimpleRun,
-  PhPersonSimpleSwim,
-  PhSparkle,
-} from '@phosphor-icons/vue'
+import { PhArrowRight, PhArrowUpRight, PhBrowser, PhDeviceMobile, PhRobot, PhStack } from '@phosphor-icons/vue'
+import type { IconeServico } from '@/types'
 import { hero } from '@/data/hero'
-import { ironman } from '@/data/ironman'
+import { servicos } from '@/data/servicos'
 import { ROTULO_CONTATO } from '@/data/navegacao'
 
-@Component({ components: { PhArrowRight, PhArrowUpRight, PhSparkle } })
+@Component({ components: { PhArrowRight, PhArrowUpRight } })
 class SecaoHero extends Vue {
   readonly textos = hero
-  readonly foto = ironman.fotoFinisher
-  readonly prova = ironman.prova
-  readonly tempoTotal = ironman.tempoTotal
-  readonly parciais = ironman.parciais
-  readonly icones = [PhPersonSimpleSwim, PhBicycle, PhPersonSimpleRun]
+  readonly foto = hero.foto
+  readonly servicos = servicos
+  readonly icones: Record<IconeServico, unknown> = {
+    agente: PhRobot,
+    site: PhBrowser,
+    sistema: PhStack,
+    app: PhDeviceMobile,
+  }
   readonly rotuloContato = ROTULO_CONTATO
 }
 export default toNative(SecaoHero)
@@ -153,7 +139,7 @@ export default toNative(SecaoHero)
   position: relative;
   width: min(100%, 460px);
   justify-self: center;
-  padding-bottom: 120px;
+  padding-bottom: 200px;
 }
 .hero__foto {
   position: relative;
@@ -181,23 +167,6 @@ export default toNative(SecaoHero)
   border-radius: calc(var(--raio) + 10px);
   box-shadow: var(--sombra);
 }
-.hero__cartao-rodape {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
-  font-size: 14px;
-}
-.hero__selo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--texto-suave);
-}
-.hero__selo svg {
-  color: var(--acento-texto);
-}
-
 .hero__cartao {
   position: absolute;
   left: -8px;
@@ -222,44 +191,33 @@ export default toNative(SecaoHero)
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--acento) 60%, var(--linha));
 }
-.hero__cartao-topo {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 12px;
-  font-size: 13px;
-}
 .hero__cartao-rotulo {
+  font-size: 13px;
   color: var(--acento-texto);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
-.hero__cartao-prova {
-  color: var(--texto-suave);
-}
-.hero__tempo {
-  font-size: clamp(40px, 5vw, 52px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.hero__parciais {
+.hero__servicos {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--linha);
-  font-size: 14px;
+  gap: 10px;
+  padding-block: 4px 14px;
+  border-bottom: 1px solid var(--linha);
 }
-.hero__parcial {
-  display: inline-flex;
+.hero__servico {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  color: var(--texto-suave);
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
 }
-.hero__parcial svg {
+.hero__icone {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
   color: var(--acento-texto);
 }
 .hero__cartao-link {
@@ -289,8 +247,8 @@ export default toNative(SecaoHero)
   .hero__cartao {
     left: -96px;
     right: auto;
-    bottom: -40px;
-    width: 320px;
+    bottom: -32px;
+    width: 330px;
   }
 }
 
