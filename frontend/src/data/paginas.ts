@@ -12,9 +12,9 @@ export const paginas = {
   },
   ironman: {
     caminho: '/ironman-com-ia',
-    titulo: 'Meio Ironman com IA · Carlos Amaral',
+    titulo: 'IRONMAN 70.3 com IA · Carlos Amaral',
     descricao:
-      'Como usei Python, dados do Garmin e o Claude para acompanhar minha preparação para um meio Ironman em Florianópolis.',
+      'Como usei Python, dados do Garmin e o Claude para acompanhar minha preparação para o IRONMAN 70.3 Florianópolis.',
   },
   livros: {
     caminho: '/livros',

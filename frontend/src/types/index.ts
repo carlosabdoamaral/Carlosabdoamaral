@@ -62,3 +62,9 @@ export interface Perfil {
   fotoAlt: string
   redes: LinkExterno[]
 }
+
+export interface FotoProva {
+  id: string
+  legenda: string
+  alt: string
+}

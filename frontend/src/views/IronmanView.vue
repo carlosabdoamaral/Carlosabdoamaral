@@ -22,11 +22,15 @@
           </tr>
           <tr class="parciais__total">
             <th scope="row">Total com transições</th>
-            <td class="mono">~{{ dados.tempoTotal }}</td>
+            <td class="mono">{{ dados.tempoTotal }}</td>
           </tr>
         </tbody>
       </table>
       <p class="nota">{{ dados.tempoNota }}</p>
+    </section>
+
+    <section class="container caso__galeria" aria-label="Fotos da prova">
+      <GaleriaProva />
     </section>
 
     <section class="container caso__ia" aria-labelledby="ia-titulo">
@@ -68,6 +72,7 @@ import { paginas, URL_SITE } from '@/data/paginas'
 import { ROTULO_CONTATO } from '@/data/navegacao'
 import { perfil } from '@/data/perfil'
 import { montarHead } from '@/services/seo'
+import GaleriaProva from '@/components/GaleriaProva.vue'
 
 const artigo = {
   '@context': 'https://schema.org',
@@ -79,7 +84,7 @@ const artigo = {
   inLanguage: 'pt-BR',
 }
 
-@Component({ components: { PhArrowRight } })
+@Component({ components: { PhArrowRight, GaleriaProva } })
 class IronmanView extends Vue {
   @Setup(() => useHead(montarHead(paginas.ironman, [artigo])))
   head!: unknown
@@ -167,6 +172,10 @@ export default toNative(IronmanView)
   margin-top: 12px;
   font-size: 14px;
   color: var(--texto-suave);
+}
+.caso__galeria {
+  padding-top: var(--secao);
+  padding-bottom: 32px;
 }
 .caso__ia,
 .caso__preparo {

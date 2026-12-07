@@ -16,10 +16,13 @@
           <dd class="numero-grande">{{ n.valor }}<span>{{ n.unidade }}</span></dd>
         </div>
         <div v-revelar="3" class="numero numero--total">
-          <dt>tempo total aproximado</dt>
+          <dt>tempo oficial</dt>
           <dd class="numero-grande">{{ dados.tempoTotal }}</dd>
         </div>
       </dl>
+    </div>
+    <div class="container ironman__galeria">
+      <GaleriaProva />
     </div>
   </section>
 </template>
@@ -28,8 +31,9 @@
 import { Component, Vue, toNative } from 'vue-facing-decorator'
 import { PhArrowRight } from '@phosphor-icons/vue'
 import { ironman } from '@/data/ironman'
+import GaleriaProva from '@/components/GaleriaProva.vue'
 
-@Component({ components: { PhArrowRight } })
+@Component({ components: { PhArrowRight, GaleriaProva } })
 class SecaoIronman extends Vue {
   readonly dados = ironman
 }
@@ -86,6 +90,10 @@ export default toNative(SecaoIronman)
   margin-left: 4px;
   font-size: 0.4em;
   color: var(--texto-suave);
+}
+.ironman__galeria {
+  margin-top: clamp(48px, 7vw, 80px);
+  padding-bottom: 32px;
 }
 .numero--total dd {
   color: var(--acento-texto);
