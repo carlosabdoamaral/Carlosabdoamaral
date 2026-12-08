@@ -8,16 +8,44 @@ export const projetos: Projeto[] = [
     titulo: 'Fábrica de Landing Pages',
     cliente: 'Produto próprio',
     resumo:
-      'Uma linha de montagem com 10 agentes de IA que transforma nome da empresa e links em uma landing page publicada e testada.',
+      'Uma linha de montagem com 23 agentes de IA e um orquestrador que transforma nome da empresa e links em uma landing page multilíngue, publicada e testada.',
     problema:
       'Pesquisa, texto, design, código, SEO, analytics, testes e publicação feitos à mão deixam uma landing page lenta e cara para pequenos negócios.',
     solucao:
-      'Um orquestrador delega para agentes de pesquisa, estratégia, copy, design, código, SEO, analytics e QA. O CI reprova a entrega se o Lighthouse mobile ficar abaixo de 90 em performance ou de 100 em SEO.',
+      'O orquestrador passa por portões de qualidade: pesquisa com fonte, design próprio por cliente, tradução, testes, revisão de segurança e acessibilidade, checagem de cada fato e simulação de visitantes. O CI reprova a entrega se o Lighthouse mobile ficar abaixo de 90 em performance ou de 100 em SEO.',
     stack: ['Claude Code', 'Vue 3', 'vite-ssg', 'GitHub Actions', 'Lighthouse CI', 'Playwright'],
     imagem: null,
     imagemAlt: '',
     link: null,
     destaque: true,
+  },
+  {
+    id: 'gabriel-ramos',
+    titulo: 'Gabriel Ramos Fotografia',
+    cliente: 'Fotógrafo em Florianópolis',
+    resumo: 'Site com domínio próprio em que o fotógrafo atualiza o portfólio só soltando fotos numa pasta do Google Drive.',
+    problema: 'Trabalho espalhado no Instagram e nenhum lugar para mostrar cada tipo de evento e pedir orçamento.',
+    solucao:
+      'Páginas por categoria e pedido de orçamento. De hora em hora, um GitHub Action confere a pasta do Drive, otimiza as fotos novas e publica o site.',
+    stack: ['HTML', 'CSS', 'GitHub Actions', 'Google Drive', 'rclone'],
+    imagem: '/img/projeto-gabriel-ramos.webp',
+    imagemAlt: 'Página inicial do site Gabriel Ramos Fotografia com o título Fotografia que eterniza momentos sobre foto em preto e branco',
+    link: 'https://gabrielramosfotografia.com.br/',
+    destaque: false,
+  },
+  {
+    id: 'petlives',
+    titulo: 'PetLives',
+    cliente: 'Produto próprio em desenvolvimento',
+    resumo: 'Sistema de saúde animal em campo para veterinários, com alertas por regras clínicas. A demonstração abre com dados fictícios.',
+    problema: 'Atendimentos em campo anotados no papel, sem histórico confiável nem aviso quando um animal piora.',
+    solucao:
+      'Portal web com prontuário de histórico imutável, agenda, relatórios, alertas clínicos e sincronização para uso sem internet, sobre uma API em Kotlin.',
+    stack: ['Vue 3', 'Kotlin', 'Spring Boot', 'PostgreSQL', 'LGPD'],
+    imagem: '/img/projeto-petlives.webp',
+    imagemAlt: 'Painel do PetLives com animais ativos, atendimentos da semana e central de alertas clínicos',
+    link: 'https://carlosabdoamaral.github.io/petlives/',
+    destaque: false,
   },
   {
     id: 'jo-barcelos',
@@ -61,6 +89,32 @@ export const projetos: Projeto[] = [
     destaque: false,
   },
   {
+    id: 'prototipo-restaurante',
+    titulo: 'Restaurante de frutos do mar',
+    cliente: 'Protótipo em Florianópolis',
+    resumo: 'Landing de restaurante feita pela Fábrica em português, espanhol e inglês.',
+    problema: 'Cardápio, horários e reservas espalhados entre Instagram, Google e aplicativos de entrega.',
+    solucao: 'Site em três idiomas com pratos, fotos do ambiente, horários, perguntas frequentes e reserva pelo WhatsApp.',
+    stack: ['Vue 3', 'vite-ssg', 'i18n', 'JSON-LD'],
+    imagem: null,
+    imagemAlt: '',
+    link: null,
+    destaque: false,
+  },
+  {
+    id: 'prototipo-estetica-milao',
+    titulo: 'Centro estético em Milão',
+    cliente: 'Protótipo na Itália',
+    resumo: 'Landing em italiano, inglês e português para um centro de estética.',
+    problema: 'Clientes de várias nacionalidades e nenhum site próprio para serviços, preços e agendamento.',
+    solucao: 'Site em três idiomas com tabela de preços, perguntas frequentes, agendamento pelo WhatsApp e consentimento de cookies conforme o GDPR.',
+    stack: ['Vue 3', 'vite-ssg', 'i18n', 'GDPR'],
+    imagem: null,
+    imagemAlt: '',
+    link: null,
+    destaque: false,
+  },
+  {
     id: 'atendente-whatsapp',
     titulo: 'Atendente de WhatsApp com IA',
     cliente: 'Proposta em planejamento',
@@ -90,4 +144,4 @@ export const projetos: Projeto[] = [
 ]
 
 /** Etapas do pipeline da Fábrica de Landing Pages, na ordem em que os agentes atuam. */
-export const agentesFabrica = ['Pesquisa', 'Estratégia', 'Copy', 'Design', 'Código', 'SEO', 'Analytics', 'QA', 'Deploy', 'Social']
+export const agentesFabrica = ['Pesquisa', 'Estratégia', 'UX', 'Design', 'Copy', 'Tradução', 'Código', 'Testes', 'Revisões', 'Fatos', 'SEO', 'Deploy']

@@ -233,14 +233,15 @@ export default toNative(SecaoProjetos)
     grid-template-columns: repeat(6, 1fr);
     gap: 40px 32px;
   }
-  .caso:nth-child(1) {
-    grid-column: span 4;
+  /* Ritmo de 3 em 3: grande, pequeno, centralizado. Repete para qualquer quantidade. */
+  .caso:nth-child(3n + 1) {
+    grid-column: 1 / span 4;
   }
-  .caso:nth-child(2) {
+  .caso:nth-child(3n + 2) {
     grid-column: span 2;
     align-self: end;
   }
-  .caso:nth-child(3) {
+  .caso:nth-child(3n) {
     grid-column: 2 / span 4;
   }
   .outros {
