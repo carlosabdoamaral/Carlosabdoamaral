@@ -158,6 +158,7 @@ export default toNative(SecaoProjetos)
 }
 .caso {
   display: grid;
+  align-content: start;
   gap: 16px;
 }
 .caso__imagem {
@@ -233,16 +234,15 @@ export default toNative(SecaoProjetos)
     grid-template-columns: repeat(6, 1fr);
     gap: 40px 32px;
   }
-  /* Ritmo de 3 em 3: grande, pequeno, centralizado. Repete para qualquer quantidade. */
-  .caso:nth-child(3n + 1) {
-    grid-column: 1 / span 4;
-  }
-  .caso:nth-child(3n + 2) {
+  /* Todos os cards com o mesmo tamanho, 3 por linha. Linha final incompleta fica centralizada. */
+  .caso {
     grid-column: span 2;
-    align-self: end;
   }
-  .caso:nth-child(3n) {
-    grid-column: 2 / span 4;
+  .caso:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+  .caso:nth-child(3n + 1):last-child {
+    grid-column: 3 / span 2;
   }
   .outros {
     grid-template-columns: repeat(2, 1fr);
