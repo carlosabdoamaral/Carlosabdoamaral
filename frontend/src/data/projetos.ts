@@ -76,6 +76,20 @@ export const projetos: Projeto[] = [
     destaque: false,
   },
   {
+    id: 'template-barbearia',
+    titulo: 'Template para barbearias',
+    cliente: 'Produto próprio',
+    resumo: 'Base reutilizável para sites de barbearia ou de barbeiro visagista, com agendamento em um toque e três temas.',
+    problema: 'Cada barbearia nova começava do zero, repetindo seções, SEO e integração com a agenda.',
+    solucao:
+      'Conteúdo em arquivos validados por schema, modo barbearia ou barbeiro, link de agendamento para WhatsApp, AppBarber, Booksy ou Trinks, três idiomas e 70 testes. O CI reprova se o Lighthouse mobile ficar abaixo de 90.',
+    stack: ['Astro', 'TypeScript', 'Zod', 'Vitest', 'Lighthouse CI'],
+    imagem: '/img/projeto-template-barbearia.webp',
+    imagemAlt: 'Demonstração do template com o título Corte preciso, barba no ponto e tempo bem gasto e botão Agendar horário',
+    link: 'https://carlosabdoamaral.github.io/template-barbearia/',
+    destaque: false,
+  },
+  {
     id: 'uma-noite-na-italia',
     titulo: 'Uma Noite na Itália em Casa',
     cliente: 'Infoproduto próprio',
