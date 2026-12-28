@@ -6,6 +6,7 @@ export const perfil: Perfil = {
   cargo: 'Desenvolvedor fullstack e de soluções com IA',
   cidade: 'Florianópolis, SC',
   email: 'carlosabdoamaral@gmail.com',
+  whatsapp: '5548999734977',
   foto: '/img/carlos.webp',
   fotoAlt: 'Carlos Amaral sorrindo, de gorro branco, em frente à Fontana di Trevi à noite',
   redes: [

@@ -1,6 +1,6 @@
 import type { Pagina } from '@/types'
 
-export const URL_SITE = 'https://carlosabdoamaral-site.web.app'
+export const URL_SITE = 'https://carlosabdoamaral.com'
 
 /** Título e descrição de cada página. Toda view lê daqui. */
 export const paginas = {

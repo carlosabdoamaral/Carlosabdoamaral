@@ -32,7 +32,7 @@ writeFileSync(
     '## Páginas',
     ...indexaveis.map((p) => `- [${p.titulo}](${URL_SITE}${p.caminho}): ${p.descricao}`),
     '',
-    `Contato: ${perfil.email}`,
+    `Contato: ${perfil.email} ou WhatsApp https://wa.me/${perfil.whatsapp}`,
     '',
   ].join('\n'),
 )
