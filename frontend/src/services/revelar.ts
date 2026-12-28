@@ -13,20 +13,25 @@ function obter(): IntersectionObserver | null {
         }
       }
     },
-    { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
+    // Margem enorme em cima: o que já passou da tela conta como visto (âncora, voltar, rolagem rápida).
+    { rootMargin: '100000px 0px -6% 0px', threshold: 0 },
   )
   return observador
 }
 
-/** v-revelar: adiciona a classe `revelar` e mostra o elemento ao entrar na tela. */
+/**
+ * v-revelar: mostra o elemento ao entrar na tela.
+ * Na primeira carga o HTML já está pintado, então o que está à vista fica como está, sem piscar.
+ */
 export const revelar: Directive<HTMLElement, number | undefined> = {
   getSSRProps: () => ({ class: 'revelar' }),
   mounted(el, binding) {
     el.classList.add('revelar')
     if (binding.value) el.style.setProperty('--ordem', String(binding.value))
+    const jaPintado = !document.documentElement.classList.contains('js')
     const obs = obter()
-    if (obs) obs.observe(el)
-    else el.classList.add('visivel')
+    if (!obs || (jaPintado && el.getBoundingClientRect().top < window.innerHeight)) el.classList.add('visivel')
+    else obs.observe(el)
   },
   unmounted(el) {
     observador?.unobserve(el)

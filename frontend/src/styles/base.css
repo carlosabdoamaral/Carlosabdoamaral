@@ -1,19 +1,34 @@
-/* Tokens: tema escuro padrão, claro pela preferência do sistema. Um acento só (laranja). */
+/* Tokens: grafite no escuro, papel no claro (pela preferência do sistema). Sem cor de destaque:
+   o acento é o próprio texto. Cartões são translúcidos; desfoque só no que flutua. */
 :root {
-  --fundo: #121214;
-  --superficie: #1a1a1d;
-  --superficie-2: #232327;
-  --linha: #2e2e33;
-  --texto: #ededef;
-  --texto-suave: #a6a6ad;
-  --acento: #ff7a3d;
-  --acento-texto: #ff8f5c;
-  --acento-contraste: #1a0c05;
-  --sombra: 0 24px 60px -24px rgb(0 0 0 / 0.6);
+  --fundo: #0e0f12;
+  --superficie: #17181c;
+  --superficie-2: #23242a;
+  --elevado: #1d1e23;
+  --linha: rgb(255 255 255 / 0.11);
+  --contorno: #8b8b94;
+  --texto: #ededee;
+  --texto-suave: #c0c1c9;
+  --acento: #ededee;
+  --acento-contraste: #131315;
+  --realce: rgb(255 255 255 / 0.045);
+  --realce-2: rgb(255 255 255 / 0.09);
+  --vidro: rgb(30 32 39 / 0.84);
+  --vidro-borda: rgb(255 255 255 / 0.14);
+  --desfoque: blur(22px) saturate(1.3);
+  --cartao: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.045) 45%, rgb(255 255 255 / 0.035));
+  --cartao-borda: rgb(255 255 255 / 0.11);
+  --cartao-luz: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 16px 36px -22px rgb(0 0 0 / 0.75);
+  --sombra: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+  --ceu-lua: radial-gradient(circle 180px at 61.3% 4.8%, #1f2531, #2a3141 96%, transparent);
+  --ceu-perto: radial-gradient(circle 1500px at 104.8% 153.2%, #161a23 0, #1b202a 86%, #272e3c 97%, transparent 99.5%);
+  --ceu-longe: radial-gradient(circle 1100px at 19.4% 129%, #12151c 0, #171b24 80%, #232a37 95.5%, transparent 99%);
+  --ceu-luz: radial-gradient(circle 42vmax at 74% 30%, rgb(255 255 255 / 0.07), transparent);
+  --ceu-base: linear-gradient(200deg, #171a21, #0c0d10 60%);
   --fonte: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fonte-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
-  --raio: 16px;
-  --raio-pilula: 999px;
+  --raio: 14px;
+  --raio-2: 8px;
   --largura: 1200px;
   --margem: clamp(16px, 4vw, 40px);
   --secao: clamp(72px, 10vw, 128px);
@@ -23,17 +38,41 @@
 
 @media (prefers-color-scheme: light) {
   :root {
-    --fundo: #f6f6f4;
+    --fundo: #eceef2;
     --superficie: #ffffff;
-    --superficie-2: #ececea;
-    --linha: #dcdcd8;
-    --texto: #18181b;
-    --texto-suave: #55555c;
-    --acento: #c2410c;
-    --acento-texto: #b8440b;
-    --acento-contraste: #ffffff;
-    --sombra: 0 24px 60px -28px rgb(40 30 20 / 0.25);
+    --superficie-2: #e8eaee;
+    --elevado: #ffffff;
+    --linha: rgb(24 32 48 / 0.13);
+    --contorno: #6f727a;
+    --texto: #161617;
+    --texto-suave: #52545b;
+    --acento: #161617;
+    --acento-contraste: #fafafa;
+    --realce: rgb(0 0 0 / 0.035);
+    --realce-2: rgb(0 0 0 / 0.075);
+    --vidro: rgb(255 255 255 / 0.86);
+    --vidro-borda: rgb(255 255 255 / 0.9);
+    --cartao: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.52) 45%, rgb(255 255 255 / 0.46));
+    --cartao-borda: rgb(255 255 255 / 0.85);
+    --cartao-luz: inset 0 1px 0 #fff, 0 16px 34px -22px rgb(48 66 98 / 0.42);
+    --sombra: 0 24px 60px -24px rgb(20 20 24 / 0.35);
+    --ceu-lua: radial-gradient(circle 180px at 61.3% 4.8%, #dbe3ee, #e6ecf4 84%, #f6f9fc 97%, transparent);
+    --ceu-perto: radial-gradient(circle 1500px at 104.8% 153.2%, #dfe6ef 0, #d6dfeb 86%, #f6f9fc 98%, transparent 99.7%);
+    --ceu-longe: radial-gradient(circle 1100px at 19.4% 129%, #e3e8f0 0, #d7e0ec 80%, #f7f9fc 97%, transparent 99.4%);
+    --ceu-luz: radial-gradient(circle 42vmax at 74% 30%, rgb(255 255 255 / 0.6), transparent);
+    --ceu-base: linear-gradient(200deg, #e4e9f1, #eef0f4 60%);
     color-scheme: light;
+  }
+}
+
+/* Quem pede menos transparência recebe tudo sólido. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --vidro: var(--elevado);
+    --vidro-borda: var(--contorno);
+    --cartao: var(--superficie);
+    --cartao-borda: var(--linha);
+    --desfoque: none;
   }
 }
 
@@ -66,7 +105,7 @@ h3 {
   margin: 0;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  font-weight: 650;
+  font-weight: 550;
   text-wrap: balance;
 }
 h2 {
@@ -115,11 +154,9 @@ img {
   font-feature-settings: 'tnum';
 }
 .rotulo {
-  font-family: var(--fonte-mono);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--acento-texto);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--texto-suave);
 }
 .pular {
   position: absolute;
@@ -127,7 +164,7 @@ img {
   top: 12px;
   z-index: 100;
   padding: 10px 16px;
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-2);
   background: var(--acento);
   color: var(--acento-contraste);
   font-weight: 600;
@@ -136,28 +173,28 @@ img {
   left: 12px;
 }
 
-/* Botões: pílula. Primário com acento, secundário com contorno. */
+/* Botões: canto de 8px. Primário cheio, secundário só com contorno. */
 .botao {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   min-height: 48px;
   padding: 0 22px;
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-2);
   border: 1px solid transparent;
   font: inherit;
-  font-weight: 600;
+  font-weight: 550;
   font-size: 16px;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   transition:
-    transform 0.2s var(--curva),
+    scale 0.2s var(--curva),
     background-color 0.2s var(--curva),
     border-color 0.2s var(--curva);
 }
 .botao:active {
-  transform: translateY(1px) scale(0.98);
+  scale: 0.96;
 }
 .botao--primario {
   background: var(--acento);
@@ -167,26 +204,102 @@ img {
   background: color-mix(in srgb, var(--acento) 88%, var(--texto));
 }
 .botao--secundario {
-  border-color: var(--linha);
+  border-color: var(--contorno);
   color: var(--texto);
 }
 .botao--secundario:hover {
-  border-color: var(--texto-suave);
+  background: var(--realce-2);
+}
+
+/* Cartão translúcido, sem desfoque. */
+.cartao {
+  border: 1px solid var(--cartao-borda);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--cartao-luz);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Resposta ao toque e ao mouse. `scale` e `translate` são à parte de `transform`, usado nas entradas. */
+@media (prefers-reduced-motion: no-preference) {
+  .toque {
+    transition:
+      translate 0.3s var(--curva),
+      scale 0.3s var(--curva);
+  }
+  .toque:active {
+    scale: 0.98;
+  }
+  @media (hover: hover) {
+    .toque:hover {
+      translate: 0 -4px;
+    }
+  }
 }
 
 /* Revelação ao entrar na tela. Sem JS ou com movimento reduzido, tudo aparece. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .revelar {
-    opacity: 0;
-    transform: translateY(24px);
+  .revelar {
     transition:
-      opacity 0.7s var(--curva),
-      transform 0.7s var(--curva);
-    transition-delay: calc(var(--ordem, 0) * 70ms);
+      opacity 0.5s var(--curva) var(--espera),
+      transform 0.7s var(--curva) var(--espera),
+      translate 0.3s var(--curva),
+      scale 0.3s var(--curva);
+    --espera: calc(min(var(--ordem, 0), 5) * 90ms);
   }
-  .js .revelar.visivel {
-    opacity: 1;
-    transform: none;
+  .js .revelar:not(.visivel) {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+}
+
+/* Profundidade das imagens: a foto desliza dentro da moldura conforme a rolagem. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .profundidade {
+      animation: profundidade linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes profundidade {
+  from {
+    transform: scale(var(--folga, 1.12)) translateY(calc(var(--desliza, 4%) * -1));
+  }
+  to {
+    transform: scale(var(--folga, 1.12)) translateY(var(--desliza, 4%));
+  }
+}
+
+/* Troca de página: a antiga sai rápido, a nova assenta. */
+::view-transition-old(root) {
+  animation: 0.16s ease-out both sumir;
+}
+::view-transition-new(root) {
+  animation: 0.36s var(--curva) both surgir;
+}
+@keyframes sumir {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }
 

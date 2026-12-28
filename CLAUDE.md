@@ -14,8 +14,10 @@ data, types, utils (puros) → services → stores → views → components → 
 - Todo texto visível mora em `src/data/`. Componentes não têm texto de conteúdo.
 - Título e descrição de cada página vêm de `src/data/paginas.ts`.
 - Só a home entra no bundle inicial; as outras views são lazy (`src/router/rotas.ts`).
+- Movimento: curva `--curva`, entradas de 0,5 a 0,8s, só `transform`, `translate`, `scale` e `opacity`. `v-revelar` (entrada em sequência), `v-ponteiro` (mouse), `.profundidade` (rolagem, em moldura com `overflow: clip`), `.toque` (cartões), `NumeroContado`, `TituloLinhas` e `CeuVivo`. Nada some sem JS nem com `prefers-reduced-motion`.
+- `/servicos` fala com donos de negócio de qualquer ramo: linguagem simples, sem termos técnicos, rótulo honesto em cada trabalho (Cliente, Protótipo ou Projeto próprio).
 - Não há stores hoje. Se surgir estado compartilhado: classe singleton, chave versionada (`carlos-site.<nome>.v1`) e validação de cada campo lido.
-- Tokens em CSS variables (`src/styles/base.css`), tema escuro com claro pela preferência do sistema, um acento só (laranja), mobile-first com breakpoint de 900px, foco visível, `prefers-reduced-motion`, contraste AA.
+- Tokens em CSS variables (`src/styles/base.css`), tema escuro (grafite) com claro (papel) pela preferência do sistema, sem cor de destaque (o acento é o próprio texto), cartões translúcidos pela classe `.cartao`, desfoque só no que flutua, mobile-first com breakpoint de 900px, foco visível, `prefers-reduced-motion`, contraste AA.
 
 ## Regras de ouro
 - Nunca inventar fatos: clientes, números, depoimentos, prazos. Dado incerto fica fora ou vai marcado para o Carlos confirmar.

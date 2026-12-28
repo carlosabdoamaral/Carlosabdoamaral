@@ -7,7 +7,7 @@
           v-for="(s, i) in servicos"
           :key="s.titulo"
           v-revelar="i"
-          class="bloco"
+          class="bloco cartao toque"
           :class="{ 'bloco--principal': i === 0 }"
         >
           <component :is="icones[s.icone]" :size="28" weight="duotone" aria-hidden="true" class="bloco__icone" />
@@ -50,20 +50,12 @@ h2 {
   flex-direction: column;
   gap: 12px;
   padding: 28px;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  background: var(--superficie);
 }
 .bloco p {
   color: var(--texto-suave);
 }
 .bloco__icone {
-  color: var(--acento-texto);
-}
-.bloco--principal {
-  background:
-    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--acento) 30%, transparent), transparent 60%),
-    var(--superficie);
+  color: var(--texto);
 }
 .bloco--principal h3 {
   font-size: clamp(26px, 3vw, 34px);
@@ -84,7 +76,7 @@ h2 {
 .bloco__entregas li {
   padding: 4px 12px;
   border: 1px solid var(--linha);
-  border-radius: var(--raio-pilula);
+  border-radius: var(--raio-2);
   font-size: 13px;
   color: var(--texto-suave);
 }

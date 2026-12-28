@@ -30,7 +30,7 @@ export default toNative(NaoEncontradaView)
 }
 .vazio__codigo {
   font-size: 15px;
-  color: var(--acento-texto);
+  color: var(--texto-suave);
 }
 h1 {
   font-size: clamp(36px, 5vw, 56px);

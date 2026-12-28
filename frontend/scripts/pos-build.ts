@@ -5,7 +5,7 @@ import { perfil, sobre } from '../src/data/perfil.ts'
 import { servicos } from '../src/data/servicos.ts'
 import { projetos } from '../src/data/projetos.ts'
 
-const indexaveis = [paginas.inicio, paginas.ironman, paginas.livros]
+const indexaveis = [paginas.inicio, paginas.servicos, paginas.ironman, paginas.livros]
 const hoje = new Date().toISOString().slice(0, 10)
 writeFileSync(
   'dist/sitemap.xml',

@@ -3,6 +3,7 @@
     <li v-for="(f, i) in fotos" :key="f.id" v-revelar="i" class="galeria__item">
       <figure>
         <img
+          class="profundidade"
           :src="`/img/ironman/${f.id}-900.webp`"
           :srcset="`/img/ironman/${f.id}-560.webp 560w, /img/ironman/${f.id}-900.webp 900w`"
           sizes="(min-width: 900px) 280px, 46vw"
@@ -41,17 +42,13 @@ export default toNative(GaleriaProva)
 figure {
   position: relative;
   margin: 0;
-  overflow: hidden;
+  overflow: clip;
   border-radius: var(--raio);
 }
 img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  transition: transform 0.8s var(--curva);
-}
-figure:hover img {
-  transform: scale(1.04);
 }
 figcaption {
   position: absolute;
@@ -66,7 +63,7 @@ figcaption {
   font-weight: 500;
 }
 figcaption .mono {
-  color: #ff8f5c;
+  color: rgb(255 255 255 / 0.85);
   font-size: 12px;
 }
 @media (min-width: 900px) {
