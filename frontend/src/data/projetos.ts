@@ -44,7 +44,7 @@ export const projetos: Projeto[] = [
     stack: ['Vue 3', 'Kotlin', 'Spring Boot', 'PostgreSQL', 'LGPD'],
     imagem: '/img/projeto-petlives.webp',
     imagemAlt: 'Painel do PetLives com animais ativos, atendimentos da semana e central de alertas clínicos',
-    link: 'https://carlosabdoamaral.github.io/petlives/',
+    link: 'https://carlosabdoamaral.github.io/mvp-petlives/',
     destaque: false,
   },
   {
@@ -58,7 +58,7 @@ export const projetos: Projeto[] = [
     stack: ['Vue 3', 'SEO com JSON-LD', 'PWA', 'LGPD'],
     imagem: '/img/projeto-jo-barcelos.webp',
     imagemAlt: 'Página inicial do site da Jô Barcelos com o título Ninguém prospera reclamando',
-    link: 'https://carlosabdoamaral.github.io/Jo-Barcelos/',
+    link: 'https://terapeutajobarcelos.com.br/',
     destaque: false,
   },
   {
@@ -86,7 +86,7 @@ export const projetos: Projeto[] = [
     stack: ['Astro', 'TypeScript', 'Zod', 'Vitest', 'Lighthouse CI'],
     imagem: '/img/projeto-template-barbearia.webp',
     imagemAlt: 'Demonstração do template com o título Corte preciso, barba no ponto e tempo bem gasto e botão Agendar horário',
-    link: 'https://carlosabdoamaral.github.io/template-barbearia/',
+    link: 'https://carlosabdoamaral.github.io/lp-template-barbearia/',
     destaque: false,
   },
   {
@@ -99,7 +99,7 @@ export const projetos: Projeto[] = [
     stack: ['HTML', 'CSS', 'JavaScript', 'Schema.org'],
     imagem: '/img/projeto-uma-noite-na-italia.webp',
     imagemAlt: 'Página inicial do site Uma Noite na Itália em Casa com ilustração de um casal cozinhando',
-    link: 'https://carlosabdoamaral.github.io/uma-noite-na-italia/',
+    link: 'https://carlosabdoamaral.github.io/lp-uma-noite-na-italia/',
     destaque: false,
   },
   {

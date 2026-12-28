@@ -6,9 +6,13 @@
         Conte o que você precisa: um site, um app, um sistema interno ou um agente de IA.
       </p>
       <div class="contato__acoes">
-        <a :href="email" class="botao botao--primario">
+        <a :href="whatsapp" target="_blank" rel="noopener noreferrer" class="botao botao--primario">
+          <PhWhatsappLogo :size="20" aria-hidden="true" />
+          {{ rotuloWhatsapp }}
+        </a>
+        <a :href="email" class="botao botao--secundario">
           <PhEnvelopeSimple :size="20" aria-hidden="true" />
-          {{ rotuloContato }}
+          {{ rotuloEmail }}
         </a>
         <a :href="linkedin" target="_blank" rel="noopener noreferrer" class="botao botao--secundario">
           <PhLinkedinLogo :size="20" aria-hidden="true" />
@@ -22,14 +26,16 @@
 
 <script lang="ts">
 import { Component, Vue, toNative } from 'vue-facing-decorator'
-import { PhEnvelopeSimple, PhLinkedinLogo } from '@phosphor-icons/vue'
+import { PhEnvelopeSimple, PhLinkedinLogo, PhWhatsappLogo } from '@phosphor-icons/vue'
 import { perfil } from '@/data/perfil'
-import { ASSUNTO_CONTATO, ROTULO_CONTATO } from '@/data/navegacao'
-import { linkEmail } from '@/utils/contato'
+import { ASSUNTO_CONTATO, MENSAGEM_WHATSAPP, ROTULO_EMAIL, ROTULO_WHATSAPP } from '@/data/navegacao'
+import { linkEmail, linkWhatsapp } from '@/utils/contato'
 
-@Component({ components: { PhEnvelopeSimple, PhLinkedinLogo } })
+@Component({ components: { PhEnvelopeSimple, PhLinkedinLogo, PhWhatsappLogo } })
 class SecaoContato extends Vue {
-  readonly rotuloContato = ROTULO_CONTATO
+  readonly rotuloWhatsapp = ROTULO_WHATSAPP
+  readonly rotuloEmail = ROTULO_EMAIL
+  readonly whatsapp = linkWhatsapp(perfil.whatsapp, MENSAGEM_WHATSAPP)
   readonly enderecoEmail = perfil.email
   readonly email = linkEmail(
     perfil.email,

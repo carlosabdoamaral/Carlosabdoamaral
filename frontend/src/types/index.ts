@@ -58,6 +58,8 @@ export interface Perfil {
   cargo: string
   cidade: string
   email: string
+  /** Só dígitos, com código do país. */
+  whatsapp: string
   foto: string
   fotoAlt: string
   redes: LinkExterno[]

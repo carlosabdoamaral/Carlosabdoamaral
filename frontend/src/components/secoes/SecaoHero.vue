@@ -8,10 +8,10 @@
         </h1>
         <p class="lead">{{ textos.lead }}</p>
         <div class="hero__acoes">
-          <RouterLink to="/#contato" class="botao botao--primario">
-            {{ rotuloContato }}
-            <PhArrowRight :size="18" aria-hidden="true" />
-          </RouterLink>
+          <a :href="whatsapp" target="_blank" rel="noopener noreferrer" class="botao botao--primario">
+            <PhWhatsappLogo :size="20" aria-hidden="true" />
+            {{ rotuloWhatsapp }}
+          </a>
           <RouterLink to="/#projetos" class="botao botao--secundario">{{ textos.botaoSecundario }}</RouterLink>
         </div>
       </div>
@@ -49,13 +49,15 @@
 
 <script lang="ts">
 import { Component, Vue, toNative } from 'vue-facing-decorator'
-import { PhArrowRight, PhArrowUpRight, PhBrowser, PhDeviceMobile, PhRobot, PhStack } from '@phosphor-icons/vue'
+import { PhArrowUpRight, PhBrowser, PhDeviceMobile, PhRobot, PhStack, PhWhatsappLogo } from '@phosphor-icons/vue'
 import type { IconeServico } from '@/types'
 import { hero } from '@/data/hero'
 import { servicos } from '@/data/servicos'
-import { ROTULO_CONTATO } from '@/data/navegacao'
+import { MENSAGEM_WHATSAPP, ROTULO_WHATSAPP } from '@/data/navegacao'
+import { perfil } from '@/data/perfil'
+import { linkWhatsapp } from '@/utils/contato'
 
-@Component({ components: { PhArrowRight, PhArrowUpRight } })
+@Component({ components: { PhArrowUpRight, PhWhatsappLogo } })
 class SecaoHero extends Vue {
   readonly textos = hero
   readonly foto = hero.foto
@@ -66,7 +68,8 @@ class SecaoHero extends Vue {
     sistema: PhStack,
     app: PhDeviceMobile,
   }
-  readonly rotuloContato = ROTULO_CONTATO
+  readonly rotuloWhatsapp = ROTULO_WHATSAPP
+  readonly whatsapp = linkWhatsapp(perfil.whatsapp, MENSAGEM_WHATSAPP)
 }
 export default toNative(SecaoHero)
 </script>

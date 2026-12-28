@@ -5,6 +5,12 @@ export function linkEmail(email: string, assunto: string, corpo = ''): string {
   return `mailto:${email}?${params.toString().replace(/\+/g, '%20')}`
 }
 
+/** Monta um link do WhatsApp com a mensagem pronta. */
+export function linkWhatsapp(numero: string, mensagem = ''): string {
+  const digitos = numero.replace(/\D/g, '')
+  return `https://wa.me/${digitos}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ''}`
+}
+
 /** Aceita só URLs http(s) absolutas; o resto vira null. */
 export function urlSegura(url: string | null | undefined): string | null {
   if (!url) return null

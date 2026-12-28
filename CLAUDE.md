@@ -1,6 +1,6 @@
 # Site Carlos Amaral
 
-Site pessoal e comercial de Carlos Amaral: desenvolvedor fullstack focado em IA que vende sites, apps, sistemas e agentes de IA. Publicado em https://carlosabdoamaral-site.web.app (Firebase Hosting).
+Site pessoal e comercial de Carlos Amaral: desenvolvedor fullstack focado em IA que vende sites, apps, sistemas e agentes de IA. Publicado em https://carlosabdoamaral.com (Firebase Hosting; https://carlosabdoamaral-site.web.app também abre).
 O `README.md` da raiz é o perfil do GitHub (este repositório tem o nome do usuário). Não substituir por documentação do site.
 
 ## Stack (padrão da intranet CIS)
