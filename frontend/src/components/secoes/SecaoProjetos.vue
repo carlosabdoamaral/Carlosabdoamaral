@@ -22,9 +22,9 @@
       </article>
 
       <div class="vitrine">
-        <article v-for="(p, i) in comImagem" :key="p.id" v-revelar="i" class="caso">
+        <article v-for="(p, i) in comImagem" :key="p.id" v-revelar="i" class="caso toque">
           <a v-if="p.link" :href="p.link" target="_blank" rel="noopener noreferrer" class="caso__imagem">
-            <img :src="p.imagem!" :alt="p.imagemAlt" width="1280" height="800" loading="lazy" decoding="async" />
+            <img class="profundidade" :src="p.imagem!" :alt="p.imagemAlt" width="1280" height="800" loading="lazy" decoding="async" />
             <span class="sr-only">Abrir {{ p.titulo }} em nova aba</span>
           </a>
           <div class="caso__texto">
@@ -41,7 +41,7 @@
       </div>
 
       <div class="outros">
-        <article v-for="(p, i) in semImagem" :key="p.id" v-revelar="i" class="outro cartao">
+        <article v-for="(p, i) in semImagem" :key="p.id" v-revelar="i % 2" class="outro cartao">
           <p class="caso__cliente">{{ p.cliente }}</p>
           <h3>{{ p.titulo }}</h3>
           <p class="suave">{{ p.solucao }}</p>
@@ -132,20 +132,28 @@ export default toNative(SecaoProjetos)
   font-size: 12px;
   color: var(--texto-suave);
 }
+/* Uma passada de luz pelas etapas quando o bloco aparece. Só opacidade. */
+.pipeline li {
+  position: relative;
+}
+.pipeline li::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--texto);
+  border-radius: var(--raio-2);
+  background: var(--realce-2);
+  opacity: 0;
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .pipeline li {
-    animation: pulso 6s var(--curva) infinite;
-    animation-delay: calc(var(--i) * 0.6s);
+  .destaque.visivel .pipeline li::after {
+    animation: acender 0.9s calc(300ms + var(--i) * 130ms) ease-in-out 1;
   }
 }
-@keyframes pulso {
-  0%,
-  12%,
-  100% {
-    border-color: var(--linha);
-  }
-  4% {
-    border-color: var(--contorno);
+@keyframes acender {
+  35% {
+    opacity: 1;
   }
 }
 .vitrine {
@@ -160,19 +168,19 @@ export default toNative(SecaoProjetos)
 }
 .caso__imagem {
   display: block;
-  overflow: hidden;
+  overflow: clip;
   border: 1px solid var(--linha);
   border-radius: var(--raio);
 }
 .caso__imagem img {
+  /* Folga menor e ancorada à esquerda: não corta o texto da prévia. */
+  --folga: 1.05;
+  --desliza: 2.2%;
+  transform-origin: 0 50%;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  transition: transform 0.6s var(--curva);
-}
-.caso__imagem:hover img {
-  transform: scale(1.03);
 }
 .caso__texto {
   display: grid;

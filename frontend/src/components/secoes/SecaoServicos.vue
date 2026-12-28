@@ -7,7 +7,7 @@
           v-for="(s, i) in servicos"
           :key="s.titulo"
           v-revelar="i"
-          class="bloco cartao"
+          class="bloco cartao toque"
           :class="{ 'bloco--principal': i === 0 }"
         >
           <component :is="icones[s.icone]" :size="28" weight="duotone" aria-hidden="true" class="bloco__icone" />

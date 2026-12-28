@@ -67,8 +67,8 @@ h2 {
   width: 36px;
   height: 36px;
   border-radius: var(--raio-2);
-  border: 1px solid var(--contorno);
-  color: var(--texto);
+  background: var(--acento);
+  color: var(--acento-contraste);
   font-family: var(--fonte-mono);
   font-size: 14px;
 }
@@ -133,7 +133,12 @@ h2 {
     left: 48px;
     right: -12px;
     height: 1px;
-    background: var(--linha);
+    background: var(--contorno);
+    transform-origin: 0 50%;
+    transition: transform 0.7s var(--curva) calc(var(--espera) + 200ms);
+  }
+  .js .etapa.revelar:not(.visivel)::after {
+    transform: scaleX(0);
   }
   .etapa:last-child::after {
     display: none;

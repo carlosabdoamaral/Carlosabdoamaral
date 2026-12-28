@@ -13,11 +13,11 @@
       <dl class="ironman__numeros">
         <div v-for="(n, i) in dados.provas" :key="n.rotulo" v-revelar="i" class="numero">
           <dt>{{ n.rotulo }}</dt>
-          <dd class="numero-grande">{{ n.valor }}<span>{{ n.unidade }}</span></dd>
+          <dd class="numero-grande"><NumeroContado :valor="n.valor" /><span>{{ n.unidade }}</span></dd>
         </div>
         <div v-revelar="3" class="numero numero--total">
           <dt>tempo oficial</dt>
-          <dd class="numero-grande">{{ dados.tempoTotal }}</dd>
+          <dd class="numero-grande"><NumeroContado :valor="dados.tempoTotal" /></dd>
         </div>
       </dl>
     </div>
@@ -32,8 +32,9 @@ import { Component, Vue, toNative } from 'vue-facing-decorator'
 import { PhArrowRight } from '@phosphor-icons/vue'
 import { ironman } from '@/data/ironman'
 import GaleriaProva from '@/components/GaleriaProva.vue'
+import NumeroContado from '@/components/NumeroContado.vue'
 
-@Component({ components: { PhArrowRight, GaleriaProva } })
+@Component({ components: { PhArrowRight, GaleriaProva, NumeroContado } })
 class SecaoIronman extends Vue {
   readonly dados = ironman
 }
@@ -84,7 +85,7 @@ export default toNative(SecaoIronman)
   letter-spacing: -0.04em;
   line-height: 1;
 }
-.numero dd span {
+.numero dd > span:last-child:not(.contado) {
   margin-left: 4px;
   font-size: 0.4em;
   color: var(--texto-suave);

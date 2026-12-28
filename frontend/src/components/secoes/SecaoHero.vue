@@ -3,9 +3,7 @@
     <div class="container hero__grade">
       <div class="hero__texto">
         <p class="hero__rotulo"><span class="hero__ponto" aria-hidden="true"></span>{{ textos.rotulo }}</p>
-        <h1 id="hero-titulo">
-          {{ textos.tituloAntes }} <em>{{ textos.tituloDestaque }}</em> {{ textos.tituloDepois }}
-        </h1>
+        <TituloLinhas id="hero-titulo" :linhas="textos.tituloLinhas" />
         <p class="lead">{{ textos.lead }}</p>
         <div class="hero__acoes">
           <a :href="whatsapp" target="_blank" rel="noopener noreferrer" class="botao botao--primario">
@@ -17,11 +15,12 @@
       </div>
 
       <div class="hero__visual">
-        <figure class="hero__foto">
+        <figure v-ponteiro="-8" class="hero__foto">
           <img
+            class="profundidade"
             :src="foto.src"
             :srcset="`${foto.srcPequena} 640w, ${foto.src} 1200w`"
-            sizes="(min-width: 900px) 460px, 86vw"
+            sizes="(min-width: 900px) 420px, 92vw"
             :alt="foto.alt"
             width="1200"
             height="1500"
@@ -29,10 +28,11 @@
           />
         </figure>
 
-        <RouterLink to="/#servicos" class="hero__cartao">
+        <RouterLink v-slot="{ href, navigate }" to="/#servicos" custom>
+          <a v-ponteiro="14" :href="href" class="hero__cartao" @click="navigate">
           <span class="hero__cartao-rotulo">{{ textos.cartaoRotulo }}</span>
           <span class="hero__servicos">
-            <span v-for="s in servicos" :key="s.icone" class="hero__servico">
+            <span v-for="(s, i) in servicos" :key="s.icone" class="hero__servico" :style="{ '--i': i }">
               <span class="hero__icone"><component :is="icones[s.icone]" :size="18" aria-hidden="true" /></span>
               {{ s.titulo }}
             </span>
@@ -41,6 +41,7 @@
             {{ textos.cartaoLink }}
             <PhArrowUpRight :size="16" aria-hidden="true" />
           </span>
+          </a>
         </RouterLink>
       </div>
     </div>
@@ -57,8 +58,9 @@ import { servicos } from '@/data/servicos'
 import { MENSAGEM_WHATSAPP, ROTULO_WHATSAPP } from '@/data/navegacao'
 import { perfil } from '@/data/perfil'
 import { linkWhatsapp } from '@/utils/contato'
+import TituloLinhas from '@/components/TituloLinhas.vue'
 
-@Component({ components: { PhArrowUpRight, PhWhatsappLogo } })
+@Component({ components: { PhArrowUpRight, PhWhatsappLogo, TituloLinhas } })
 class SecaoHero extends Vue {
   readonly textos = hero
   readonly foto = hero.foto
@@ -105,13 +107,7 @@ export default toNative(SecaoHero)
 }
 .hero h1 {
   margin-top: 24px;
-  font-size: clamp(42px, 6.4vw, 80px);
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  max-width: 13ch;
-}
-.hero h1 em {
-  font-style: normal;
+  font-size: clamp(34px, 11.7vw, 84px);
 }
 .hero .lead {
   margin-top: 24px;
@@ -133,13 +129,15 @@ export default toNative(SecaoHero)
 .hero__foto {
   position: relative;
   margin: 0;
+  overflow: clip;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
 }
 .hero__foto img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--raio);
-  box-shadow: var(--sombra);
 }
 .hero__cartao {
   position: absolute;
@@ -159,11 +157,13 @@ export default toNative(SecaoHero)
   color: var(--texto);
   text-decoration: none;
   transition:
-    transform 0.4s var(--curva),
-    border-color 0.4s var(--curva);
+    scale 0.3s var(--curva),
+    border-color 0.3s;
+}
+.hero__cartao:active {
+  scale: 0.98;
 }
 .hero__cartao:hover {
-  transform: translateY(-4px);
   border-color: var(--contorno);
 }
 .hero__cartao-rotulo {
@@ -201,49 +201,57 @@ export default toNative(SecaoHero)
 }
 
 @media (min-width: 900px) {
+  .hero h1 {
+    font-size: min(7.7vw, 100px);
+  }
   .hero__grade {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 72px;
+    grid-template-columns: 1fr 34%;
+    gap: 40px;
   }
   .hero__visual {
     justify-self: end;
     padding-bottom: 0;
   }
   .hero__cartao {
-    left: -96px;
+    left: -36px;
     right: auto;
-    bottom: -32px;
-    width: 330px;
+    bottom: -48px;
+    width: 310px;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero__texto > *,
-  .hero__foto,
-  .hero__cartao {
-    animation: entrar 0.9s var(--curva) both;
+  .hero__rotulo,
+  .hero .lead,
+  .hero__acoes {
+    animation: entrar 0.5s var(--curva) backwards;
   }
-  .hero__texto > :nth-child(2) {
-    animation-delay: 70ms;
+  .hero .lead {
+    animation-delay: 240ms;
   }
-  .hero__texto > :nth-child(3) {
-    animation-delay: 140ms;
+  .hero__acoes {
+    animation-delay: 330ms;
   }
-  .hero__texto > :nth-child(4) {
-    animation-delay: 210ms;
-  }
+  /* A foto já aparece pintada e só assenta. */
   .hero__foto {
-    animation-delay: 120ms;
+    animation: assentar 1.6s var(--curva) backwards;
   }
   .hero__cartao {
-    animation-delay: 380ms;
-    animation-fill-mode: backwards;
+    animation: entrar 0.7s 420ms var(--curva) backwards;
+  }
+  .hero__servico {
+    animation: entrar 0.5s calc(560ms + var(--i) * 110ms) var(--curva) backwards;
   }
 }
 @keyframes entrar {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
+  }
+}
+@keyframes assentar {
+  from {
+    transform: translateY(24px) scale(1.05);
   }
 }
 </style>

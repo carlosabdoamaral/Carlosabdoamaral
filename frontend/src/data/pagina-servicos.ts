@@ -3,7 +3,7 @@ import type { EtapaProcesso, ServicoSimples, Trabalho } from '@/types'
 /** Conteúdo de /servicos: para donos de negócio de qualquer ramo, sem termos técnicos. */
 export const paginaServicos = {
   rotulo: 'Serviços de tecnologia',
-  titulo: 'Sites, sistemas e aplicativos para o seu negócio',
+  tituloLinhas: ['Sites, sistemas e', 'aplicativos para', 'o seu negócio'],
   lead: 'Sou Carlos Amaral, desenvolvedor em Florianópolis. Conte como o seu negócio funciona hoje e eu ajudo a escolher o que faz sentido criar.',
   botaoTrabalhos: 'Ver trabalhos',
   servicosTitulo: 'O que posso fazer por você',

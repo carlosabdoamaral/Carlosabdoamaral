@@ -2,7 +2,7 @@
   <div class="servicos">
     <header class="container topo">
       <p class="rotulo">{{ textos.rotulo }}</p>
-      <h1>{{ textos.titulo }}</h1>
+      <TituloLinhas :linhas="textos.tituloLinhas" />
       <p class="lead">{{ textos.lead }}</p>
       <div class="acoes">
         <a :href="whatsapp" target="_blank" rel="noopener noreferrer" class="botao botao--primario">
@@ -14,9 +14,9 @@
     </header>
 
     <section class="container bloco" aria-labelledby="fazer-titulo">
-      <h2 id="fazer-titulo">{{ textos.servicosTitulo }}</h2>
+      <h2 id="fazer-titulo" v-revelar>{{ textos.servicosTitulo }}</h2>
       <ul class="lista lista--servicos">
-        <li v-for="s in servicos" :key="s.titulo" class="cartao servico">
+        <li v-for="(s, i) in servicos" :key="s.titulo" v-revelar="i" class="cartao servico toque">
           <component :is="icones[s.icone]" :size="26" aria-hidden="true" />
           <h3>{{ s.titulo }}</h3>
           <p>{{ s.texto }}</p>
@@ -25,11 +25,13 @@
     </section>
 
     <section id="trabalhos" class="container bloco" aria-labelledby="trabalhos-titulo">
-      <h2 id="trabalhos-titulo">{{ textos.trabalhosTitulo }}</h2>
-      <p class="lead">{{ textos.trabalhosTexto }}</p>
+      <h2 id="trabalhos-titulo" v-revelar>{{ textos.trabalhosTitulo }}</h2>
+      <p v-revelar="1" class="lead">{{ textos.trabalhosTexto }}</p>
       <ul class="lista lista--trabalhos">
-        <li v-for="t in trabalhos" :key="t.id" class="cartao trabalho">
-          <img :src="t.imagem" :alt="t.imagemAlt" width="1280" height="800" loading="lazy" decoding="async" />
+        <li v-for="(t, i) in trabalhos" :key="t.id" v-revelar="i % 2" class="cartao trabalho toque">
+          <div class="trabalho__moldura">
+            <img class="profundidade" :src="t.imagem" :alt="t.imagemAlt" width="1280" height="800" loading="lazy" decoding="async" />
+          </div>
           <div class="trabalho__texto">
             <p class="trabalho__tipo">{{ t.tipo }}</p>
             <h3>
@@ -44,9 +46,9 @@
     </section>
 
     <section class="container bloco" aria-labelledby="como-titulo">
-      <h2 id="como-titulo">{{ textos.comoTitulo }}</h2>
+      <h2 id="como-titulo" v-revelar>{{ textos.comoTitulo }}</h2>
       <ol class="lista lista--etapas">
-        <li v-for="(e, i) in etapas" :key="e.verbo" class="etapa">
+        <li v-for="(e, i) in etapas" :key="e.verbo" v-revelar="i" class="etapa">
           <span class="mono etapa__numero" aria-hidden="true">{{ i + 1 }}</span>
           <h3>{{ e.verbo }}</h3>
           <p>{{ e.texto }}</p>
@@ -55,7 +57,7 @@
     </section>
 
     <section class="container bloco" aria-labelledby="chamar-titulo">
-      <div class="cartao chamar">
+      <div v-revelar class="cartao chamar">
         <h2 id="chamar-titulo">{{ textos.contatoTitulo }}</h2>
         <p class="lead">{{ textos.contatoTexto }}</p>
         <div class="acoes">
@@ -85,6 +87,7 @@ import { perfil } from '@/data/perfil'
 import { projetos } from '@/data/projetos'
 import { montarHead } from '@/services/seo'
 import { linkEmail, linkWhatsapp } from '@/utils/contato'
+import TituloLinhas from '@/components/TituloLinhas.vue'
 
 const dadosServico = {
   '@context': 'https://schema.org',
@@ -103,7 +106,7 @@ const dadosServico = {
   },
 }
 
-@Component({ components: { PhArrowUpRight, PhEnvelopeSimple, PhWhatsappLogo } })
+@Component({ components: { PhArrowUpRight, PhEnvelopeSimple, PhWhatsappLogo, TituloLinhas } })
 class ServicosView extends Vue {
   @Setup(() => useHead(montarHead(paginas.servicos, [dadosServico])))
   head!: unknown
@@ -135,8 +138,7 @@ export default toNative(ServicosView)
   padding-block: clamp(48px, 8vw, 104px) 0;
 }
 .topo h1 {
-  max-width: 17ch;
-  font-size: clamp(38px, 6vw, 72px);
+  font-size: clamp(34px, 11.7vw, 112px);
 }
 .topo .lead {
   max-width: 50ch;
@@ -171,14 +173,21 @@ export default toNative(ServicosView)
 }
 .trabalho {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
+}
+.trabalho__moldura {
+  overflow: clip;
+  border-bottom: 1px solid var(--linha);
 }
 .trabalho img {
+  /* Folga menor e ancorada à esquerda: não corta o texto da prévia. */
+  --folga: 1.05;
+  --desliza: 2.2%;
+  transform-origin: 0 50%;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  border-bottom: 1px solid var(--linha);
 }
 .trabalho__texto {
   display: grid;
@@ -214,11 +223,26 @@ export default toNative(ServicosView)
   outline-offset: -4px;
 }
 .etapa {
+  position: relative;
   display: grid;
   grid-template-columns: 36px 1fr;
   gap: 4px 16px;
-  padding-block: 16px;
-  border-top: 1px solid var(--linha);
+  padding-block: 0 36px;
+}
+/* A ligação cresce até a etapa seguinte quando a etapa aparece. */
+.etapa:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 44px;
+  bottom: 8px;
+  left: 17.5px;
+  width: 1px;
+  background: var(--contorno);
+  transform-origin: 50% 0;
+  transition: transform 0.7s var(--curva) calc(var(--espera, 0ms) + 200ms);
+}
+.js .etapa.revelar:not(.visivel)::after {
+  transform: scaleY(0);
 }
 .etapa__numero {
   display: grid;
@@ -226,8 +250,9 @@ export default toNative(ServicosView)
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--contorno);
   border-radius: var(--raio-2);
+  background: var(--acento);
+  color: var(--acento-contraste);
   font-size: 14px;
 }
 .chamar {
@@ -253,10 +278,38 @@ export default toNative(ServicosView)
     grid-template-columns: 1fr;
     gap: 10px;
     align-content: start;
-    padding-top: 24px;
+    padding-block: 0;
+  }
+  .etapa:not(:last-child)::after {
+    inset: 18px 0 auto 48px;
+    width: auto;
+    height: 1px;
+    transform-origin: 0 50%;
+  }
+  .js .etapa.revelar:not(.visivel)::after {
+    transform: scaleX(0);
   }
   .etapa__numero {
     grid-row: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topo > .rotulo,
+  .topo > .lead,
+  .topo > .acoes {
+    animation: entrar 0.5s var(--curva) backwards;
+  }
+  .topo > .lead {
+    animation-delay: 240ms;
+  }
+  .topo > .acoes {
+    animation-delay: 330ms;
+  }
+}
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
 }
 </style>

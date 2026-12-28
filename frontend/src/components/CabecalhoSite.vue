@@ -120,6 +120,14 @@ export default toNative(CabecalhoSite)
   justify-content: center;
   margin-top: 8px;
 }
+/* No celular o cabeçalho é quase sólido: o desfoque sobre o fundo em movimento custa caro. */
+@media (max-width: 899px) {
+  .cabecalho {
+    background: color-mix(in srgb, var(--elevado) 95%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 @media (min-width: 900px) {
   .alternar {
     display: none;
