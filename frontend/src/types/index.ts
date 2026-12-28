@@ -32,6 +32,21 @@ export interface Projeto {
   destaque: boolean
 }
 
+export type TipoTrabalho = 'Cliente' | 'Protótipo' | 'Projeto próprio'
+
+/** Trabalho mostrado na página de serviços. `projeto` é o id em `data/projetos.ts`, de onde vêm imagem e link. */
+export interface Trabalho {
+  projeto: string
+  tipo: TipoTrabalho
+  texto: string
+}
+
+export interface ServicoSimples {
+  icone: IconeServico
+  titulo: string
+  texto: string
+}
+
 export interface EtapaProcesso {
   verbo: string
   texto: string

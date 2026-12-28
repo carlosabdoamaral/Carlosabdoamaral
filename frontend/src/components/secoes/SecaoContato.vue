@@ -1,6 +1,6 @@
 <template>
   <section id="contato" class="secao contato" aria-labelledby="contato-titulo">
-    <div v-revelar class="container contato__caixa">
+    <div v-revelar class="container contato__caixa cartao">
       <h2 id="contato-titulo">Tem um projeto em mente? Vamos conversar.</h2>
       <p class="lead">
         Conte o que você precisa: um site, um app, um sistema interno ou um agente de IA.
@@ -53,11 +53,6 @@ export default toNative(SecaoContato)
   gap: 24px;
   justify-items: start;
   padding: clamp(32px, 6vw, 72px);
-  border-radius: calc(var(--raio) + 8px);
-  background:
-    radial-gradient(90% 140% at 100% 0%, color-mix(in srgb, var(--acento) 32%, transparent), transparent 60%),
-    var(--superficie);
-  border: 1px solid var(--linha);
 }
 h2 {
   max-width: 16ch;

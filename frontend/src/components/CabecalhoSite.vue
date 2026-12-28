@@ -53,10 +53,10 @@ export default toNative(CabecalhoSite)
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--fundo) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border-bottom: 1px solid color-mix(in srgb, var(--linha) 70%, transparent);
+  background: var(--vidro);
+  -webkit-backdrop-filter: var(--desfoque);
+  backdrop-filter: var(--desfoque);
+  border-bottom: 1px solid var(--linha);
 }
 .cabecalho__barra {
   display: flex;
@@ -68,7 +68,7 @@ export default toNative(CabecalhoSite)
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 650;
+  font-weight: 550;
   letter-spacing: -0.01em;
   text-decoration: none;
 }
@@ -77,11 +77,11 @@ export default toNative(CabecalhoSite)
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 9px;
+  border-radius: var(--raio-2);
   background: var(--acento);
   color: var(--acento-contraste);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .menu {
   display: none;
@@ -91,8 +91,8 @@ export default toNative(CabecalhoSite)
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--linha);
-  border-radius: 12px;
+  border: 1px solid var(--contorno);
+  border-radius: var(--raio-2);
   background: transparent;
   color: var(--texto);
   cursor: pointer;
@@ -103,7 +103,7 @@ export default toNative(CabecalhoSite)
   display: grid;
   gap: 4px;
   padding: 16px var(--margem) 24px;
-  background: var(--fundo);
+  background: var(--elevado);
   border-bottom: 1px solid var(--linha);
 }
 .menu__link {

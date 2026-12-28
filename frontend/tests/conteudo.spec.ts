@@ -5,10 +5,11 @@ import { projetos } from '@/data/projetos'
 import { livros } from '@/data/livros'
 import { ironman } from '@/data/ironman'
 import { etapas, processoTexto, processoTitulo } from '@/data/processo'
+import { comoFunciona, paginaServicos, servicosSimples, trabalhos } from '@/data/pagina-servicos'
 import { paginas } from '@/data/paginas'
 import { urlSegura } from '@/utils/contato'
 
-const todoTexto = JSON.stringify({ perfil, sobre, servicos, projetos, livros, ironman, etapas, processoTexto, processoTitulo, paginas })
+const todoTexto = JSON.stringify({ perfil, sobre, servicos, projetos, livros, ironman, etapas, processoTexto, processoTitulo, paginas, paginaServicos, servicosSimples, trabalhos, comoFunciona })
 
 describe('conteúdo', () => {
   it('não usa travessões', () => {
@@ -26,6 +27,14 @@ describe('conteúdo', () => {
 
   it('projeto com imagem tem texto alternativo', () => {
     for (const p of projetos.filter((x) => x.imagem)) expect(p.imagemAlt.length).toBeGreaterThan(10)
+  })
+
+  it('todo trabalho da página de serviços aponta para um projeto com imagem e link', () => {
+    for (const t of trabalhos) {
+      const p = projetos.find((x) => x.id === t.projeto)
+      expect(p?.imagem, t.projeto).toBeTruthy()
+      expect(p?.link, t.projeto).toBeTruthy()
+    }
   })
 
   it('há exatamente um projeto em destaque e ids únicos', () => {

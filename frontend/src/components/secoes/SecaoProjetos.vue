@@ -3,7 +3,7 @@
     <div class="container">
       <h2 id="projetos-titulo" v-revelar>{{ titulo }}</h2>
 
-      <article v-if="destaque" v-revelar class="destaque">
+      <article v-if="destaque" v-revelar class="destaque cartao">
         <div class="destaque__texto">
           <p class="rotulo">{{ destaque.cliente }}</p>
           <h3>{{ destaque.titulo }}</h3>
@@ -41,7 +41,7 @@
       </div>
 
       <div class="outros">
-        <article v-for="(p, i) in semImagem" :key="p.id" v-revelar="i" class="outro">
+        <article v-for="(p, i) in semImagem" :key="p.id" v-revelar="i" class="outro cartao">
           <p class="caso__cliente">{{ p.cliente }}</p>
           <h3>{{ p.titulo }}</h3>
           <p class="suave">{{ p.solucao }}</p>
@@ -82,9 +82,6 @@ export default toNative(SecaoProjetos)
   gap: 32px;
   margin-top: 48px;
   padding: clamp(28px, 4vw, 48px);
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  background: var(--superficie);
 }
 .destaque__texto {
   display: grid;
@@ -107,8 +104,8 @@ export default toNative(SecaoProjetos)
 }
 .chips li {
   padding: 4px 12px;
-  border-radius: var(--raio-pilula);
-  background: var(--superficie-2);
+  border-radius: var(--raio-2);
+  background: var(--realce-2);
   font-size: 13px;
   color: var(--texto-suave);
 }
@@ -127,13 +124,13 @@ export default toNative(SecaoProjetos)
   gap: 12px;
   padding: 12px 14px;
   border: 1px solid var(--linha);
-  border-radius: 12px;
-  background: var(--fundo);
+  border-radius: var(--raio-2);
+  background: var(--realce);
   font-weight: 500;
 }
 .pipeline .mono {
   font-size: 12px;
-  color: var(--acento-texto);
+  color: var(--texto-suave);
 }
 @media (prefers-reduced-motion: no-preference) {
   .pipeline li {
@@ -148,7 +145,7 @@ export default toNative(SecaoProjetos)
     border-color: var(--linha);
   }
   4% {
-    border-color: var(--acento);
+    border-color: var(--contorno);
   }
 }
 .vitrine {
@@ -192,7 +189,8 @@ export default toNative(SecaoProjetos)
   text-decoration: none;
 }
 .caso h3 a:hover {
-  color: var(--acento-texto);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .outros {
   display: grid;
@@ -204,26 +202,15 @@ export default toNative(SecaoProjetos)
   gap: 10px;
   align-content: start;
   padding: 28px;
-  border-top: 2px solid var(--acento);
-  background: var(--superficie);
-  border-radius: 0 0 var(--raio) var(--raio);
 }
 .outro__link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin-top: 4px;
-  color: var(--acento-texto);
-  font-weight: 600;
+  color: var(--texto);
+  font-weight: 550;
   text-decoration: none;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 @media (min-width: 900px) {
   .destaque {

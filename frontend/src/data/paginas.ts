@@ -10,6 +10,12 @@ export const paginas = {
     descricao:
       'Desenvolvedor fullstack em Florianópolis com pós em Ciência de Dados e IA. Crio sites, apps, sistemas e agentes de IA que resolvem problemas reais.',
   },
+  servicos: {
+    caminho: '/servicos',
+    titulo: 'Sites, sistemas e aplicativos para o seu negócio · Carlos Amaral',
+    descricao:
+      'Serviços de tecnologia para pequenos negócios e empresas: sites, sistemas, aplicativos e automações. Veja trabalhos reais e chame no WhatsApp.',
+  },
   ironman: {
     caminho: '/ironman-com-ia',
     titulo: 'IRONMAN 70.3 com IA · Carlos Amaral',

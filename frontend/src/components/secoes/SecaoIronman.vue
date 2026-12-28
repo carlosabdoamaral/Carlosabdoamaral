@@ -43,9 +43,7 @@ export default toNative(SecaoIronman)
 <style scoped>
 .ironman {
   padding-block: var(--secao);
-  background:
-    radial-gradient(80% 120% at 0% 100%, color-mix(in srgb, var(--acento) 18%, transparent), transparent 60%),
-    var(--superficie);
+  background: var(--realce);
   border-block: 1px solid var(--linha);
 }
 .ironman__grade {
@@ -73,7 +71,7 @@ export default toNative(SecaoIronman)
   justify-content: flex-end;
   gap: 4px;
   padding: 24px;
-  background: var(--fundo);
+  background: var(--superficie);
 }
 .numero dt {
   color: var(--texto-suave);
@@ -82,7 +80,7 @@ export default toNative(SecaoIronman)
 .numero dd {
   margin: 0;
   font-size: clamp(40px, 5vw, 60px);
-  font-weight: 600;
+  font-weight: 550;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -94,9 +92,6 @@ export default toNative(SecaoIronman)
 .ironman__galeria {
   margin-top: clamp(48px, 7vw, 80px);
   padding-bottom: 32px;
-}
-.numero--total dd {
-  color: var(--acento-texto);
 }
 @media (min-width: 900px) {
   .ironman__grade {

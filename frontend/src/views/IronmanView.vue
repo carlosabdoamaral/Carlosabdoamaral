@@ -36,7 +36,7 @@
     <section class="container caso__ia" aria-labelledby="ia-titulo">
       <h2 id="ia-titulo" v-revelar>Onde a IA entrou</h2>
       <ol class="passos">
-        <li v-for="(c, i) in dados.comoAIAjudou" :key="c.titulo" v-revelar="i">
+        <li v-for="(c, i) in dados.comoAIAjudou" :key="c.titulo" v-revelar="i" class="cartao">
           <h3>{{ c.titulo }}</h3>
           <p>{{ c.texto }}</p>
         </li>
@@ -103,7 +103,7 @@ export default toNative(IronmanView)
 }
 .caso__topo h1 {
   font-size: clamp(40px, 6vw, 72px);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
   max-width: 16ch;
 }
 .grade-numeros {
@@ -130,7 +130,7 @@ export default toNative(IronmanView)
 .grade-numeros dd {
   margin: 0;
   font-size: clamp(44px, 6vw, 72px);
-  font-weight: 600;
+  font-weight: 550;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -166,7 +166,6 @@ export default toNative(IronmanView)
 .parciais__total td {
   border-bottom: 0;
   font-weight: 600;
-  color: var(--acento-texto);
 }
 .nota {
   margin-top: 12px;
@@ -195,10 +194,8 @@ export default toNative(IronmanView)
 .passos li {
   display: grid;
   gap: 10px;
+  align-content: start;
   padding: 28px;
-  border-left: 2px solid var(--acento);
-  background: var(--superficie);
-  border-radius: 0 var(--raio) var(--raio) 0;
 }
 .passos p {
   color: var(--texto-suave);

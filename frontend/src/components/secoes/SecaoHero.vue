@@ -49,6 +49,7 @@
 
 <script lang="ts">
 import { Component, Vue, toNative } from 'vue-facing-decorator'
+import { markRaw } from 'vue'
 import { PhArrowUpRight, PhBrowser, PhDeviceMobile, PhRobot, PhStack, PhWhatsappLogo } from '@phosphor-icons/vue'
 import type { IconeServico } from '@/types'
 import { hero } from '@/data/hero'
@@ -62,12 +63,12 @@ class SecaoHero extends Vue {
   readonly textos = hero
   readonly foto = hero.foto
   readonly servicos = servicos
-  readonly icones: Record<IconeServico, unknown> = {
+  readonly icones: Record<IconeServico, unknown> = markRaw({
     agente: PhRobot,
     site: PhBrowser,
     sistema: PhStack,
     app: PhDeviceMobile,
-  }
+  })
   readonly rotuloWhatsapp = ROTULO_WHATSAPP
   readonly whatsapp = linkWhatsapp(perfil.whatsapp, MENSAGEM_WHATSAPP)
 }
@@ -77,21 +78,7 @@ export default toNative(SecaoHero)
 <style scoped>
 .hero {
   position: relative;
-  overflow-x: clip;
   padding-block: clamp(40px, 6vw, 80px) clamp(64px, 9vw, 112px);
-  isolation: isolate;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(50% 60% at 78% 40%, color-mix(in srgb, var(--acento) 22%, transparent), transparent 70%),
-    linear-gradient(var(--linha) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, var(--linha) 1px, transparent 1px) 0 0 / 64px 64px;
-  mask-image: radial-gradient(80% 80% at 60% 40%, #000 30%, transparent 80%);
-  opacity: 0.55;
 }
 .hero__grade {
   display: grid;
@@ -104,8 +91,8 @@ export default toNative(SecaoHero)
   gap: 10px;
   padding: 6px 14px;
   border: 1px solid var(--linha);
-  border-radius: var(--raio-pilula);
-  background: color-mix(in srgb, var(--superficie) 70%, transparent);
+  border-radius: var(--raio-2);
+  background: var(--realce);
   font-size: 14px;
   color: var(--texto-suave);
 }
@@ -114,18 +101,17 @@ export default toNative(SecaoHero)
   height: 8px;
   border-radius: 50%;
   background: var(--acento);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 25%, transparent);
+  box-shadow: 0 0 0 4px var(--realce-2);
 }
 .hero h1 {
   margin-top: 24px;
   font-size: clamp(42px, 6.4vw, 80px);
-  line-height: 1.02;
-  letter-spacing: -0.05em;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   max-width: 13ch;
 }
 .hero h1 em {
   font-style: normal;
-  color: var(--acento-texto);
 }
 .hero .lead {
   margin-top: 24px;
@@ -148,26 +134,11 @@ export default toNative(SecaoHero)
   position: relative;
   margin: 0;
 }
-.hero__foto::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: calc(var(--raio) + 10px);
-  padding: 1px;
-  background: linear-gradient(160deg, var(--acento), transparent 45%);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  z-index: 1;
-  pointer-events: none;
-}
 .hero__foto img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: calc(var(--raio) + 10px);
+  border-radius: var(--raio);
   box-shadow: var(--sombra);
 }
 .hero__cartao {
@@ -179,10 +150,11 @@ export default toNative(SecaoHero)
   display: grid;
   gap: 14px;
   padding: 20px 22px;
-  border: 1px solid var(--linha);
+  border: 1px solid var(--vidro-borda);
   border-radius: var(--raio);
-  background: color-mix(in srgb, var(--superficie) 88%, transparent);
-  backdrop-filter: blur(14px);
+  background: var(--vidro);
+  -webkit-backdrop-filter: var(--desfoque);
+  backdrop-filter: var(--desfoque);
   box-shadow: var(--sombra);
   color: var(--texto);
   text-decoration: none;
@@ -192,14 +164,12 @@ export default toNative(SecaoHero)
 }
 .hero__cartao:hover {
   transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--acento) 60%, var(--linha));
+  border-color: var(--contorno);
 }
 .hero__cartao-rotulo {
-  font-size: 13px;
-  color: var(--acento-texto);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 14px;
+  color: var(--texto-suave);
+  font-weight: 500;
 }
 .hero__servicos {
   display: grid;
@@ -219,23 +189,15 @@ export default toNative(SecaoHero)
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--acento) 14%, transparent);
-  color: var(--acento-texto);
+  border-radius: var(--raio-2);
+  background: var(--realce-2);
+  color: var(--texto);
 }
 .hero__cartao-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-weight: 500;
-}
-.visualmente-oculto {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 @media (min-width: 900px) {
@@ -281,7 +243,7 @@ export default toNative(SecaoHero)
 @keyframes entrar {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(8px);
   }
 }
 </style>

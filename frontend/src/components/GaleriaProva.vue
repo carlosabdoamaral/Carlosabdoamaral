@@ -66,7 +66,7 @@ figcaption {
   font-weight: 500;
 }
 figcaption .mono {
-  color: #ff8f5c;
+  color: rgb(255 255 255 / 0.85);
   font-size: 12px;
 }
 @media (min-width: 900px) {

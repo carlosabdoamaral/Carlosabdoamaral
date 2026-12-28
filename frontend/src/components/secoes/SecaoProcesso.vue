@@ -66,9 +66,9 @@ h2 {
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--acento);
-  color: var(--acento-texto);
+  border-radius: var(--raio-2);
+  border: 1px solid var(--contorno);
+  color: var(--texto);
   font-family: var(--fonte-mono);
   font-size: 14px;
 }

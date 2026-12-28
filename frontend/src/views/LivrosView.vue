@@ -66,7 +66,7 @@ export default toNative(LivrosView)
 }
 .livros__topo h1 {
   font-size: clamp(44px, 6vw, 72px);
-  letter-spacing: -0.045em;
+  letter-spacing: -0.03em;
 }
 .livro {
   display: grid;
@@ -88,7 +88,7 @@ export default toNative(LivrosView)
   justify-items: start;
 }
 .livro__categoria {
-  color: var(--acento-texto);
+  color: var(--texto-suave);
   font-weight: 500;
   font-size: 15px;
 }
